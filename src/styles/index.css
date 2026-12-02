@@ -1,0 +1,293 @@
+@import 'tailwindcss';
+
+/*
+ * Brand tokens, copied unchanged from
+ * design system/Paw_Promise_Brand_Update/brand/design-tokens.css.
+ * Defines --pp-* variables. Do not edit the copy; update it from the brand folder.
+ */
+@import './brand/design-tokens.css';
+
+/* Wide, landscape screens (laptops, desktops, landscape tablets). */
+@custom-variant wide (@media (min-width: 900px) and (min-aspect-ratio: 1/1));
+
+/*
+ * Fonts: Lora + DM Sans are the provisional pairing (not final approval).
+ * Loaded via <link> in index.html (same URL as brand/fonts.css). Requires network;
+ * system fallbacks apply offline.
+ */
+
+/*
+ * Tailwind theme mapped onto the brand variables. Mirrors src/styles/tokens.ts.
+ * Generates utilities such as bg-blue-grey, text-charcoal, bg-mustard, rounded-button.
+ */
+@theme inline {
+  --color-blue-grey: #dce3e7;
+  --color-charcoal: #27313a;
+  --color-mustard: #d8b65c;
+  --color-white: #ffffff;
+
+  --font-heading: var(--pp-font-heading);
+  --font-body: var(--pp-font-body);
+
+  --spacing-tap: var(--pp-button-height);
+  --spacing-page: var(--pp-page-padding);
+  --radius-button: var(--pp-radius-button);
+  --radius-card: var(--pp-radius-card);
+  --container-content: 40rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--pp-background);
+    color: var(--pp-text);
+    font-family: var(--pp-font-body);
+    font-size: var(--pp-text-body);
+    line-height: var(--pp-line-height);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 1.125rem;
+    }
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--pp-font-heading);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* Visible focus for keyboard users on every interactive element */
+  :focus-visible {
+    outline: 3px solid var(--pp-charcoal);
+    outline-offset: 3px;
+  }
+
+  /* Brand artwork: never stretch or crop */
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* ---------- Motion: quiet and paper-like ---------- */
+
+  @keyframes pp-settle {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pp-drift {
+    from { translate: 0 0; }
+    to { translate: 14px -3px; }
+  }
+  @keyframes pp-breathe-soft {
+    from { scale: 1; }
+    to { scale: 1.025; }
+  }
+  @keyframes pp-breath {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -0.6%; }
+  }
+  @keyframes pp-sway {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+  }
+  @keyframes pp-fall {
+    0% { top: 4%; translate: 0 0; rotate: 0deg; opacity: 0; }
+    10% { opacity: 1; }
+    50% { translate: 18px 0; rotate: 140deg; }
+    90% { opacity: 1; }
+    100% { top: 78%; translate: -10px 0; rotate: 300deg; opacity: 0; }
+  }
+  @keyframes pp-snowfall {
+    from { background-position: 0 0, 40px 30px, 80px 60px; }
+    to { background-position: 0 560px, 40px 590px, 80px 620px; }
+  }
+  @keyframes pp-dot {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .pp-enter { animation: pp-settle 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  /* Welcome: the logo is drawn out left to right (a wipe; the mark itself is untouched), then floats. */
+  @keyframes pp-reveal {
+    from { clip-path: inset(0 100% 0 0); opacity: 0.3; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+  }
+  .pp-logo-reveal {
+    animation: pp-reveal 1.8s cubic-bezier(0.45, 0.05, 0.2, 1) 0.4s both, pp-breath 8s ease-in-out 2.4s infinite;
+  }
+  .pp-rise { animation: pp-settle 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pp-snow.pp-welcome-snow { opacity: 0; animation: pp-fadein 2s ease 1.6s forwards, pp-snowfall 18s linear infinite; }
+  @keyframes pp-fadein { to { opacity: 0.85; } }
+  .pp-bubble-in { animation: pp-settle 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pp-breathe-soft {
+    transform-origin: 50% 62%;
+    animation: pp-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both, pp-breathe-soft 22s ease-in-out 1s infinite alternate;
+  }
+
+  /* Scene layers crossfade between seasons */
+  .pp-layer { transition: opacity 1.4s ease; }
+  .pp-season-fx { transition: opacity 1.4s ease; pointer-events: none; }
+  .pp-drift-a { animation: pp-drift 16s ease-in-out infinite alternate; }
+  .pp-drift-b { animation: pp-drift 21s ease-in-out infinite alternate-reverse; }
+  .pp-sway { transform-origin: 50% 100%; animation: pp-sway 6s ease-in-out infinite; }
+  .pp-breath { animation: pp-breath 4.5s ease-in-out infinite; }
+  .pp-leaf { animation: pp-fall 9s linear infinite; }
+  .pp-snow {
+    background-image:
+      radial-gradient(circle, rgb(255 255 255 / 0.95) 1.6px, transparent 2.2px),
+      radial-gradient(circle, rgb(255 255 255 / 0.8) 1.2px, transparent 1.8px),
+      radial-gradient(circle, rgb(255 255 255 / 0.7) 1px, transparent 1.5px);
+    background-size: 90px 90px, 130px 130px, 70px 70px;
+    animation: pp-snowfall 14s linear infinite;
+  }
+  .pp-sway-late { transform-origin: 50% 100%; animation: pp-sway 7.5s ease-in-out -2s infinite; }
+  .pp-snow-near {
+    background-image:
+      radial-gradient(circle, rgb(255 255 255 / 0.95) 2.4px, transparent 3.2px),
+      radial-gradient(circle, rgb(255 255 255 / 0.85) 2px, transparent 2.8px);
+    background-size: 160px 160px, 110px 110px;
+    animation-duration: 9s;
+  }
+  .pp-rain {
+    rotate: 9deg;
+    background-image:
+      radial-gradient(1px 8px at 50% 50%, rgb(70 92 110 / 0.55) 85%, transparent 100%),
+      radial-gradient(0.8px 6px at 50% 50%, rgb(70 92 110 / 0.4) 85%, transparent 100%);
+    background-size: 34px 58px, 23px 41px;
+    animation: pp-rainfall 0.8s linear infinite;
+  }
+  .pp-rain-heavy { background-size: 22px 44px, 15px 31px; animation-duration: 0.55s; }
+  .pp-fog {
+    background:
+      linear-gradient(to bottom, transparent 28%, rgb(255 255 255 / 0.5) 52%, rgb(255 255 255 / 0.32) 72%, transparent 92%);
+    animation: pp-fogdrift 12s ease-in-out infinite alternate;
+  }
+  @keyframes pp-rainfall {
+    from { background-position: 0 0, 11px 17px; }
+    to { background-position: 0 58px, 11px 58px; }
+  }
+  @keyframes pp-fogdrift {
+    from { translate: -3% 0; }
+    to { translate: 3% 0; }
+  }
+  .pp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--pp-charcoal);
+    animation: pp-dot 1.1s ease-in-out infinite;
+  }
+
+  /* Voice: listening pulse and speaking bars */
+  @keyframes pp-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(216 182 92 / 0.65); }
+    100% { box-shadow: 0 0 0 18px rgb(216 182 92 / 0); }
+  }
+  @keyframes pp-bar {
+    0%, 100% { height: 30%; }
+    50% { height: 100%; }
+  }
+  .pp-mic-live { animation: pp-pulse 1.3s ease-out infinite; }
+  .pp-speaking span {
+    width: 3px;
+    height: 40%;
+    border-radius: 2px;
+    background: var(--pp-muted-mustard);
+    animation: pp-bar 0.9s ease-in-out infinite;
+  }
+  .pp-speaking span:nth-child(2) { animation-delay: 0.15s; }
+  .pp-speaking span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* Paper notes (answer cards) with a strip of mustard tape */
+  .pp-note {
+    box-shadow:
+      0 1px 1px rgb(39 49 58 / 0.06),
+      0 10px 22px -14px rgb(39 49 58 / 0.45);
+  }
+  .pp-note:hover { box-shadow: 0 1px 1px rgb(39 49 58 / 0.06), 0 16px 28px -14px rgb(39 49 58 / 0.5); }
+  .pp-tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 64px;
+    height: 20px;
+    translate: -50% 0;
+    rotate: -2.5deg;
+    background: rgb(216 182 92 / 0.72);
+    clip-path: polygon(2% 8%, 10% 0, 22% 10%, 34% 2%, 47% 9%, 60% 1%, 72% 8%, 86% 0, 98% 9%, 100% 92%, 88% 100%, 75% 91%, 61% 99%, 48% 90%, 35% 100%, 21% 92%, 9% 100%, 0 90%);
+  }
+
+  /* Memory Keepsake */
+  .pp-keepsake-bg {
+    background-color: var(--pp-blue-grey);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.19  0 0 0 0 0.23  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: inset 0 0 0 1px rgb(39 49 58 / 0.06);
+  }
+  @keyframes pp-drop {
+    0% { opacity: 0; transform: translateY(-36px) rotate(-9deg) scale(0.9); }
+    55% { opacity: 1; transform: translateY(6px) rotate(1.5deg) scale(1.02); }
+    80% { transform: translateY(-2px) rotate(-0.5deg) scale(1); }
+    100% { transform: none; }
+  }
+  .pp-keepsake-drop { animation: pp-drop 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  /* Subtle paper grain on the page (procedural, not artwork) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.19  0 0 0 0 0.23  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #root { position: relative; z-index: 1; }
+
+  @media print {
+    body::before { display: none; }
+    html { background: white; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pp-enter,
+    .pp-bubble-in,
+    .pp-drift-a,
+    .pp-drift-b,
+    .pp-breathe-soft,
+    .pp-logo-reveal,
+    .pp-welcome-snow,
+    .pp-breath,
+    .pp-sway,
+    .pp-leaf,
+    .pp-snow,
+    .pp-rain,
+    .pp-fog,
+    .pp-sway-late,
+    .pp-dot,
+    .pp-keepsake-drop,
+    .pp-mic-live,
+    .pp-speaking span {
+      animation: none !important;
+    }
+    .pp-leaf { top: 40%; }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

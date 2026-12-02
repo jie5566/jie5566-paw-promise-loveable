@@ -1,0 +1,12 @@
+node_modules
+dist
+*.local
+.DS_Store
+*.tsbuildinfo
+.sync
+.env*
+!.env.example
+_to_delete
+dev-photos
+.vercel
+.logs

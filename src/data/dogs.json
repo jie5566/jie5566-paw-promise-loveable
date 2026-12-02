@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "2026-11-12",
+  "language": "en",
+  "attribution": "Facts summarized from Hundstallet public dog profiles. Independent Dogathon prototype; not an official Hundstallet API.",
+  "dogs": [
+    {
+      "id": "greger",
+      "name": "Greger",
+      "source": {
+        "organization": "Hundstallet",
+        "url": "https://hundstallet.se/hundar/greger/",
+        "language": "sv",
+        "reviewed_on": "2026-11-12",
+        "retrieval_method": "public_page_search_and_text",
+        "live_sync": false,
+        "official_api": false
+      },
+      "profile": {
+        "breed": [
+          "mixed breed"
+        ],
+        "sex": "male",
+        "age": {
+          "listed_years": 1,
+          "birth_date": null,
+          "exact_age_confirmed": false
+        },
+        "weight": {
+          "kg": 32,
+          "approximate": true
+        },
+        "height_at_withers_cm": 58,
+        "neutered": false,
+        "location": "Örkelljunga – Norra Skåne"
+      },
+      "compatibility": {
+        "children": {
+          "status": "conditional",
+          "condition": "Teenagers; not young children."
+        },
+        "dogs": {
+          "status": "possible",
+          "condition": "A stable dog of similar size may be considered."
+        },
+        "cats": {
+          "status": "not_tested",
+          "condition": null
+        }
+      },
+      "traits": [
+        "active",
+        "playful",
+        "food_motivated",
+        "fun"
+      ],
+      "activities": [
+        "enriched_walks",
+        "hobby_training"
+      ],
+      "housing_environments": [
+        "rural",
+        "near_suburb",
+        "town"
+      ],
+      "owner_experience_tags": [
+        "first_time_owner",
+        "previous_dog_experience"
+      ],
+      "narrative": {
+        "language": "en",
+        "representation": "editorial_paraphrase",
+        "summary": "Social, outgoing and enthusiastic about company, treats and outdoor activity.",
+        "care_and_behavior": [
+          "Needs lead manners, house-training and practice greeting without jumping.",
+          "Dislikes nail care, bathing and brushing; food and encouragement help.",
+          "Still growing; activity should suit his development without overexertion."
+        ],
+        "preferred_home": "Countryside preferred, ideally an enclosed garden; outdoors-oriented household with active-dog experience preferred."
+      },
+      "unknowns": {
+        "alone_time_hours": null,
+        "medical_history": null,
+        "medications": null,
+        "diet": null,
+        "monthly_cost_sek": null,
+        "exercise_minutes_per_day": null,
+        "adoption_fee_sek": null,
+        "date_of_birth": null
+      },
+      "media": {
+        "images": [],
+        "permission_status": "not_confirmed",
+        "note": "No photos copied or licensed in this package."
+      },
+      "availability": {
+        "status": "unverified",
+        "checked_on": null,
+        "note": "A reachable profile does not confirm current availability."
+      },
+      "data_quality": {
+        "completeness": "selected_profile_facts_and_concise_summary_not_full_page",
+        "issues": [
+          {
+            "code": "age_conflict",
+            "fields": [
+              "profile.age"
+            ],
+            "detail": "Info age: 1 år; introduction: 10 månader. Do not calculate a birth date."
+          },
+          {
+            "code": "experience_nuance",
+            "fields": [
+              "owner_experience_tags",
+              "narrative.preferred_home"
+            ],
+            "detail": "First-time owners are included in tags, while prose prefers active-dog experience."
+          },
+          {
+            "code": "housing_nuance",
+            "fields": [
+              "housing_environments",
+              "narrative.preferred_home"
+            ],
+            "detail": "Tags include suburban/town settings; prose prefers countryside."
+          },
+          {
+            "code": "cats_unverified",
+            "fields": [
+              "compatibility.cats"
+            ],
+            "detail": "An optimistic suggestion about introductions in the prose is not evidence of compatibility."
+          }
+        ]
+      },
+      "simulation": {
+        "scenarios": [],
+        "match_score": null,
+        "note": "No fictional events or inferred suitability included."
+      }
+    },
+    {
+      "id": "rut",
+      "name": "Rut",
+      "source": {
+        "organization": "Hundstallet",
+        "url": "https://hundstallet.se/hundar/rut/",
+        "language": "sv",
+        "reviewed_on": "2026-11-12",
+        "retrieval_method": "public_page_search_and_text",
+        "live_sync": false,
+        "official_api": false
+      },
+      "profile": {
+        "breed": [
+          "mixed breed"
+        ],
+        "sex": "female",
+        "age": {
+          "listed_years": 3,
+          "birth_date": null,
+          "exact_age_confirmed": false
+        },
+        "weight": {
+          "kg": 58,
+          "approximate": true
+        },
+        "height_at_withers_cm": 75,
+        "neutered": false,
+        "location": "Örkelljunga – Norra Skåne"
+      },
+      "compatibility": {
+        "children": {
+          "status": "conditional",
+          "condition": "School-age children and older; prose prefers older children."
+        },
+        "dogs": {
+          "status": "no",
+          "condition": "Info says no; prose prefers a home without other dogs."
+        },
+        "cats": {
+          "status": "not_tested",
+          "condition": null
+        }
+      },
+      "traits": [
+        "calm",
+        "affectionate",
+        "loyal"
+      ],
+      "activities": [
+        "long_forest_walks"
+      ],
+      "housing_environments": [
+        "rural"
+      ],
+      "owner_experience_tags": [
+        "previous_dog_experience"
+      ],
+      "narrative": {
+        "language": "en",
+        "representation": "editorial_paraphrase",
+        "summary": "Affectionate and sociable, but wants to approach people at her own pace. May be cautious in unfamiliar places and physically boisterous when seeking closeness.",
+        "care_and_behavior": [
+          "Large, strong dog with herding/guardian characteristics.",
+          "Handling needs patience and respect for her boundaries.",
+          "Currently clipped short; future coat care includes brushing, bathing and clipping."
+        ],
+        "preferred_home": "Quiet, stable countryside home, ideally a farm, with space and woodland walks. Experience with herding or guardian dogs requested."
+      },
+      "unknowns": {
+        "alone_time_hours": null,
+        "medical_history": null,
+        "medications": null,
+        "diet": null,
+        "monthly_cost_sek": null,
+        "exercise_minutes_per_day": null,
+        "adoption_fee_sek": null,
+        "date_of_birth": null
+      },
+      "media": {
+        "images": [],
+        "permission_status": "not_confirmed",
+        "note": "No photos copied or licensed in this package."
+      },
+      "availability": {
+        "status": "unverified",
+        "checked_on": null,
+        "note": "A reachable profile does not confirm current availability."
+      },
+      "data_quality": {
+        "completeness": "selected_profile_facts_and_concise_summary_not_full_page",
+        "issues": [
+          {
+            "code": "experience_specificity",
+            "fields": [
+              "owner_experience_tags",
+              "narrative.preferred_home"
+            ],
+            "detail": "Narrative requests herding/guardian-dog experience, more specific than the tag."
+          },
+          {
+            "code": "children_nuance",
+            "fields": [
+              "compatibility.children"
+            ],
+            "detail": "School-age and older in the info section; older children preferred in the prose."
+          }
+        ]
+      },
+      "simulation": {
+        "scenarios": [],
+        "match_score": null,
+        "note": "No fictional events or inferred suitability included."
+      }
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "source": {
+        "organization": "Hundstallet",
+        "url": "https://hundstallet.se/hundar/silver/",
+        "language": "sv",
+        "reviewed_on": "2026-11-12",
+        "retrieval_method": "public_page_search_and_text",
+        "live_sync": false,
+        "official_api": false
+      },
+      "profile": {
+        "breed": [
+          "Pinscher"
+        ],
+        "sex": "male",
+        "age": {
+          "listed_years": 7,
+          "birth_date": null,
+          "exact_age_confirmed": false
+        },
+        "weight": {
+          "kg": 14,
+          "approximate": true
+        },
+        "height_at_withers_cm": 45,
+        "neutered": true,
+        "location": "Alingsås"
+      },
+      "compatibility": {
+        "children": {
+          "status": "conditional",
+          "condition": "Dog-experienced teenagers."
+        },
+        "dogs": {
+          "status": "possible",
+          "condition": "Shared walks have worked at the shelter; cohabitation is not confirmed."
+        },
+        "cats": {
+          "status": "unknown",
+          "condition": null
+        }
+      },
+      "traits": [
+        "active",
+        "affectionate",
+        "cuddly",
+        "sporty"
+      ],
+      "activities": [
+        "enriched_walks",
+        "sofa_time"
+      ],
+      "housing_environments": [
+        "rural",
+        "near_suburb",
+        "town"
+      ],
+      "owner_experience_tags": [
+        "previous_dog_experience",
+        "reactivity_experience"
+      ],
+      "narrative": {
+        "language": "en",
+        "representation": "editorial_paraphrase",
+        "summary": "Enjoys forest walks, running, swimming and resting close to people under a blanket.",
+        "care_and_behavior": [
+          "Has practised obedience, communication and nosework.",
+          "May react to passing cyclists and bark at some dogs. Early attention and treats can help with encounters.",
+          "Can guard food and toys from people and dogs; respect his space."
+        ],
+        "preferred_home": "An active but calm, predictable home with a patient, confident person who anticipates difficult encounters and enjoys joint training."
+      },
+      "unknowns": {
+        "alone_time_hours": null,
+        "medical_history": null,
+        "medications": null,
+        "diet": null,
+        "monthly_cost_sek": null,
+        "exercise_minutes_per_day": null,
+        "adoption_fee_sek": null,
+        "date_of_birth": null
+      },
+      "media": {
+        "images": [],
+        "permission_status": "not_confirmed",
+        "note": "No photos copied or licensed in this package."
+      },
+      "availability": {
+        "status": "unverified",
+        "checked_on": null,
+        "note": "A reachable profile does not confirm current availability."
+      },
+      "data_quality": {
+        "completeness": "selected_profile_facts_and_concise_summary_not_full_page",
+        "issues": [
+          {
+            "code": "retrieval_limit",
+            "fields": [
+              "source"
+            ],
+            "detail": "Direct page fetch returned an error; facts and prose reviewed through the indexed official-page result. Recheck before public demo."
+          }
+        ]
+      },
+      "simulation": {
+        "scenarios": [],
+        "match_score": null,
+        "note": "No fictional events or inferred suitability included."
+      }
+    }
+  ]
+}

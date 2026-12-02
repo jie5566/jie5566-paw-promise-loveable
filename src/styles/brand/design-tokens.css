@@ -1,0 +1,18 @@
+:root {
+  --pp-blue-grey: #DCE3E7;
+  --pp-charcoal: #27313A;
+  --pp-muted-mustard: #D8B65C;
+  --pp-background: var(--pp-blue-grey);
+  --pp-text: var(--pp-charcoal);
+  --pp-action: var(--pp-muted-mustard);
+  --pp-action-text: var(--pp-charcoal);
+  /* Proposed implementation fonts; not a newly approved brand decision. */
+  --pp-font-heading: 'Lora', Georgia, serif;
+  --pp-font-body: 'DM Sans', system-ui, sans-serif;
+  --pp-text-body: 1.0625rem;
+  --pp-line-height: 1.6;
+  --pp-radius-card: 16px;
+  --pp-radius-button: 14px;
+  --pp-button-height: 52px;
+  --pp-page-padding: 24px;
+}
